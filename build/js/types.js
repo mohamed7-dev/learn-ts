@@ -1,13 +1,4 @@
 "use strict";
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 /* Primitive Types
 # ts uses the same primitives used in js typeof operator.
 */
@@ -43,10 +34,8 @@ sum(1, 2);
 function getFavoriteNumber() {
     return 26;
 }
-function fetchNum() {
-    return __awaiter(this, void 0, void 0, function* () {
-        return 10;
-    });
+async function fetchNum() {
+    return 10;
 }
 /*Functions -> Anonymous functions
 # ts infers the type of parameters depending on the context, this is called contextual typing.
@@ -69,7 +58,6 @@ pointCoord({ x: 10, y: 20 });
 # we need to use type guarding to check for undefined before using any optional prop to avoid bugs.
 */
 function printName(nameObj) {
-    var _a;
     //this could crash when running this function if last is not defined
     console.log(nameObj.last);
     //type gurading -> first method
@@ -77,7 +65,7 @@ function printName(nameObj) {
         console.log(nameObj.last);
     }
     //type guarding -> second method
-    console.log((_a = nameObj.last) === null || _a === void 0 ? void 0 : _a.toLocaleLowerCase());
+    console.log(nameObj.last?.toLocaleLowerCase());
 }
 printName({ first: "mohamed" });
 printName({ first: "mohamed", last: "ahmed" });
@@ -85,12 +73,81 @@ printName({ first: "mohamed", last: "ahmed" });
 # ts allows building new types from existing ones using a large variety of operators.
 # each type in the union is called a union member.
 # the value must match one of the union members.
-# ts will only allow an operation if it is valid on each member
+# ts will only allow an operation if it is valid on each member.
+# to solve this problem, use type narrowing.
 */
 function printId(id) {
-    console.log("Your ID is: " + id);
-    console.log();
+    //Error: operation must be valid on all members
+    console.log(id.toUpperCase());
+    //solution -> type narrowing
+    if (typeof id === "string") {
+        console.log(id.toUpperCase()); //id:string
+    }
+    else if (Array.isArray(id)) {
+        console.log(id.join()); //id:number[]
+    }
+    else {
+        console.log(id); //id:number
+    }
 }
 printId("202");
 printId(202);
-//printId({ x: "200" }); //Error
+/*Type Assertion
+# if we used type assertion, ts assumes we know more info, so there will not be null checking if the value is null.
+# <angleBracketSyntax> is not valid in .tsx file.
+# ts only allows type assertions which convert to a more specific or less specific version of a type, this prevents the impossible coercion.
+# to escape this strict default, first, assert to any or unknown then, to the desired type.
+*/
+const myImage = document.getElementById("myImg");
+const myImage1 = document.getElementById("myImg");
+const x = "hello"; //Error -> impossible coercion
+const y = "hello"; //escape
+/*Literal Types
+# literal types can be string , numbers , boolean.
+# literal types can be combined with other types.
+# literal types are not useful unless we combine them with union types.
+*/
+let z = "hello";
+// OK
+z = "hello";
+// ...
+z = "howdy";
+function printText(s, alignment) {
+    console.log(s, alignment);
+}
+printText("Hello, world", "left");
+printText("Hello, world", { side: "left" });
+printText("G'day, mate", "centre"); //typo
+/*Literal Inference
+# when initializing a variable with an object, ts assumes that each prop could then be updated so the type inference is generic types like number or string not a literal type.
+# types in ts determines the read and write of the variable.
+*/
+const counterObj = { counter: 0 };
+const isIncrementing = true;
+if (isIncrementing) {
+    counterObj.counter = 1;
+}
+const req = { url: "https://example.com", method: "GET" };
+handleRequest(req.url, req.method);
+//solution 1
+const req1 = { url: "https://example.com", method: "GET" };
+handleRequest(req.url, req1.method);
+//solution 2
+const req2 = { url: "https://example.com", method: "GET" };
+handleRequest(req.url, req2.method);
+/*Non null assertion operator (!)
+# when strictNullChecks is on, we need to explicitly check for null/undefined value.
+# ts has its own operaotor to assert the value is not a null / undefined without explicit type checking.
+*/
+function liveDangerously(x) {
+    // No error
+    console.log(x.toFixed());
+}
+/* less commonly used types -> bigint , symbol
+# bigint -> used to represent very large integers.
+# symbol -> used to create a globally unique reference via the function Symbol().
+*/
+// Creating a bigint via the BigInt function
+const oneHundred = BigInt(100);
+// Creating a BigInt via the literal syntax
+const anotherHundred = 100n;
