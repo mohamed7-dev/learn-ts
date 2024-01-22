@@ -1,3 +1,17 @@
+/*###############
+Class Expressions
+###############*/
+
+//in js classes can be defined without a name, however we can refer to them via whatever identifier they ended up bound to
+const someClass = class<Type> {
+  content: Type;
+  constructor(value: Type) {
+    this.content = value;
+  }
+};
+
+const m2 = new someClass("Hello, world");
+
 /*######
 Fields
 #######*/
@@ -166,3 +180,22 @@ class MyClass {
   }
 }
 
+/*##################
+Parameter Properties
+###################*/
+
+//ts offers an alternative syntax to create class props with the same name and value from a constructor params.
+
+class Params {
+  constructor(
+    public readonly x: number,
+    protected y: number,
+    private z: number
+  ) {
+    // No body necessary
+  }
+}
+const a5 = new Params(1, 2, 3);
+console.log(a5.x);
+
+console.log(a5.z);
