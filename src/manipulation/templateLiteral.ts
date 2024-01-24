@@ -99,28 +99,4 @@ person1.on("ageChanged", (newAge) => {
 5- then it annotate the type with string.
 */
 
-/*#################################
-Intrinsic String Manipulation Types
-##################################*/
 
-//Uppercase<StringType>
-type Greeting = "Hello, world";
-type ShoutyGreeting = Uppercase<Greeting>;
-
-type ASCIICacheKey<Str extends string> = `ID-${Uppercase<Str>}`;
-type MainID = ASCIICacheKey<"my_app">;
-
-//Lowercase<StringType>
-type Greeting1 = "Hello, world";
-type QuietGreeting = Lowercase<Greeting>;
-
-type ASCIICacheKey1<Str extends string> = `id-${Lowercase<Str>}`;
-type MainID1 = ASCIICacheKey1<"MY_APP">;
-
-//Capitalize<StringType>
-type LowercaseGreeting = "hello, world";
-type Greeting2 = Capitalize<LowercaseGreeting>;
-
-//Uncapitalize<StringType>
-type UppercaseGreeting = "HELLO WORLD";
-type UncomfortableGreeting = Uncapitalize<UppercaseGreeting>;
