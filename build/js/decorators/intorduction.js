@@ -8,6 +8,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
 //decorators is written like this
 function sealed(target) {
     // do something with 'target' ...
@@ -58,5 +61,17 @@ class ExampleClass {
 }
 __decorate([
     first(),
-    second()
+    second(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
 ], ExampleClass.prototype, "method", null);
+/*##################
+Decorator Evaluation
+##################*/
+/*order in which decorators are applied on various declarations in a class:
+1 -> Parameter Decorators, followed by Method, Accessor, or Property Decorators are applied for each instance member.
+2 -> Parameter Decorators, followed by Method, Accessor, or Property Decorators are applied for each static member.
+3 -> Parameter Decorators are applied for the constructor.
+4 -> Class Decorators are applied for the class.
+*/

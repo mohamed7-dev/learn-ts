@@ -8,6 +8,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
 /*At runtime
 # js will pass a constructor function(target) to the decorator function.
 */
@@ -19,7 +22,8 @@ let BugReport = class BugReport {
     }
 };
 BugReport = __decorate([
-    sealed
+    sealed,
+    __metadata("design:paramtypes", [String])
 ], BugReport);
 //it prevents any further modification to the class.
 //this decorator prevents accessing BugReport.prototype.
@@ -37,7 +41,8 @@ let BugReport2 = class BugReport2 {
     }
 };
 BugReport2 = __decorate([
-    reportableClassDecorator
+    reportableClassDecorator,
+    __metadata("design:paramtypes", [String])
 ], BugReport2);
 const bug = new BugReport2("Needs dark mode.");
 console.log(bug.title);
