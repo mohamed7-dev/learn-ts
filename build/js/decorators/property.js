@@ -17,6 +17,8 @@ require("reflect-metadata");
 # The name of the member.
 */
 const formatMetadataKey = Symbol("format");
+//this is a factory decorator, when called with the format string it adds a metadata entry for the propery.
+//then, we retrieve the metadata in getFormat function.
 function format(format) {
     return Reflect.metadata(formatMetadataKey, format);
 }
