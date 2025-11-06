@@ -10,6 +10,7 @@ abstract class Base10 {
   }
 }
 
+// error: abstract classes shouldn't be instantiated.
 const b10 = new Base10();
 
 //we can make subclasses from the abstract class

@@ -1,6 +1,6 @@
-/*##########
+/*###########################
 instanceof operator narrowing
-############*/
+############################*/
 
 /*
 # instanceof operator is used to check if a value is a prototype of another value, does the chain of prototypes of value.prototype contains the Date.prototype for instance.

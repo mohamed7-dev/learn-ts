@@ -50,7 +50,8 @@ type MessageOf<T> = T["message"]; //no gurantee that T param is indexed with a p
 //we could constraint the type param
 type MessageOf1<T extends { message: unknown }> = T["message"];
 
-//if we want to return never if the T param does not have the message prop, we need to extract the constraint out and do conitional types checking.
+//if we want to return never if the T param does not have the message prop,
+// we need to extract the constraint out and do conitional types checking.
 type MessageOf2<T> = T extends { message: unknown } ? T["message"] : never;
 
 interface Email {
@@ -76,8 +77,8 @@ Inferring Within Conditional Types
 ############################*/
 
 /*
-# we can use the keyword infer to introduce a new genric param declaratively instead of havin to digging through the structure of types.
-#
+# we can use the keyword infer to introduce a new genric param declaratively
+# instead of having to digging through the structure of types.
 */
 
 //flatten type can be re-written to

@@ -131,7 +131,7 @@ let x: number = 0;
 class C {
   x: string = "hello";
   m() {
-    // This is trying to modify 'x' from line 1, not the class property
+    // This is trying to modify 'x' variable, not the class property
     x = "world";
   }
 }
@@ -144,7 +144,7 @@ Getters/Setters
 
 /*TS Inference Rules For Accessors:
 $ if get exists without set, the prop will be readonly.
-$ if they type of the setter parameter is not specified, it is inferred from the return type of get.
+$ if the type of the setter parameter is not specified, it is inferred from the return type of get.
 $ Getters and Setters must have the same member visibility.
 */
 
@@ -190,7 +190,7 @@ class Params {
   constructor(
     public readonly x: number,
     protected y: number,
-    private z: number
+    private z: number,
   ) {
     // No body necessary
   }

@@ -64,7 +64,8 @@ const MyHelperObject = {
 Static Blocks in Class
 */
 
-//using this code, we can write initialization code with all the capabilities of writing statements, no leakage of variables, and full access to our class’s internals.
+//using this code, we can write initialization code with all the capabilities of writing statements,
+//no leakage of variables, and full access to our class’s internals.
 class Foo {
   static #count = 0;
 

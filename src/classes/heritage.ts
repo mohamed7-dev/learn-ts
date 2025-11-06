@@ -53,7 +53,7 @@ d.y = 10;
 Extends clauses
 ###############*/
 
-//it allows creating a derived class from a base class, inheriting fields and methods from it.
+//extends keyword allows creating a derived class from a base class, inheriting fields and methods from it.
 class Animal {
   move() {
     console.log("Moving along!");
@@ -96,7 +96,8 @@ const d1 = new Derived1();
 d1.greet();
 d1.greet("reader");
 
-//if the derived class follows the contract of the base class, it is always valid to alias the instance of the derived class through the reference of the base class.
+//if the derived class follows the contract of the base class, it is always valid to alias the instance of
+//the derived class through the reference of the base class.
 const b1: Base1 = d1;
 b1.greet(); //type: Base1
 
@@ -114,7 +115,7 @@ class Derived2 extends Base2 {
 }
 
 //after compilation
-const b: Base = new Derived();
+const b: Base2 = new Derived2();
 // Crashes because "name" will be undefined
 b.greet();
 
@@ -122,19 +123,22 @@ b.greet();
 Type-only field declarations
 */
 
-//in es2022 and above, class fields are initialized after its parent constructor completes, this behavior leads to overriting the values in the parent class. this is a problem when we only want to declare a more specific types without affecting values, so we can use declare to tell ts that no runtime effect on this field.
+//in es2022 and above, class fields are initialized after its parent constructor completes,
+//this behavior leads to overriting the values in the parent class. this is a problem
+//when we only want to declare a more specific types without affecting values,
+//so we can use declare to tell ts that no runtime effect on this field.
 
-interface Animal {
+interface Animal1 {
   dateOfBirth: any;
 }
 
-interface Dog extends Animal {
+interface Dog1 extends Animal1 {
   breed: any;
 }
 
 class AnimalHouse {
-  resident: Animal;
-  constructor(animal: Animal) {
+  resident: Animal1;
+  constructor(animal: Animal1) {
     this.resident = animal;
   }
 }
@@ -142,8 +146,8 @@ class AnimalHouse {
 class DogHouse extends AnimalHouse {
   // Does not emit JavaScript code,
   // only ensures the types are correct
-  declare resident: Dog;
-  constructor(dog: Dog) {
+  declare resident: Dog1;
+  constructor(dog: Dog1) {
     super(dog);
   }
 }

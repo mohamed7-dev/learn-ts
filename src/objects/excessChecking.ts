@@ -9,34 +9,33 @@ Excess Property Checks
 */
 
 interface SquareConfig {
-    color?: string;
-    width?: number;
+  color?: string;
+  width?: number;
 }
 
 function createSquare(config: SquareConfig): { color: string; area: number } {
-    return {
-        color: config.color || "red",
-        area: config.width ? config.width * config.width : 20,
-    };
+  return {
+    color: config.color || "red",
+    area: config.width ? config.width * config.width : 20,
+  };
 }
 //in js this will fail silently.
 let mySquare = createSquare({ colour: "red", width: 100 });
 
-
 /*@@@@@
-the following workarounds are not recommended, as a better approach refactor some of the type declarations.
+to ignore the excess type checking
+the following workarounds are not recommended, refactor some of the type declarations instead.
 @@@@@@@*/
-
 
 //as a workaround, assert the object literal type (when we know better than ts)
 let mySquare1 = createSquare({ width: 100, opacity: 0.5 } as SquareConfig);
 
 //or a better approach would be to declare index signature on the interface
 //this tells ts to ignore the type checking of props other than color and width.
-interface SquareConfig {
-    color?: string;
-    width?: number;
-    [propName: string]: any;
+interface SquareConfig1 {
+  color?: string;
+  width?: number;
+  [propName: string]: any;
 }
 
 //or assign the object literal to a new variable
@@ -47,7 +46,6 @@ not recommended
 $$$$$$$$$$$$$*/
 let squareOptions = { colour: "red", width: 100 };
 let mySquare2 = createSquare(squareOptions);
-
 
 let squareOptions2 = { colour: "red" };
 //this should emit an error

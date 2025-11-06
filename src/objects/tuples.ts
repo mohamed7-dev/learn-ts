@@ -1,5 +1,5 @@
 /*
-# tuples are arrays knows exactly how many elements it contains, the position of each item.
+# tuple is an array which knows exactly how many elements it contains, the position of each item.
 # it has not representation in runtime, but it is important to the type system.
 */
 
@@ -25,7 +25,8 @@ function doSomething(stringHash: [string, number]) {
   console.log(hash);
 }
 
-//simple tuples are just arrays that declare properties for specific indexes, and that declare length with a numeric literal type.
+//simple tuples are just arrays that declare properties for specific indexes,
+//and that declare length with a numeric literal type.
 
 interface StringNumberPair {
   // specialized properties
@@ -70,7 +71,8 @@ function doSomething3(pair: readonly [string, number]) {
 //ts does that when asserting array as const
 let point = [3, 4] as const;
 
-//in this example, the function expects the tuple to be of a mutable type, but the point is inferred as a literal readonly tuple type.
+//in this example, the function expects the tuple to be of a mutable type,
+//but the point is inferred as a literal readonly tuple type.
 
 function distanceFromOrigin([x, y]: [number, number]) {
   return Math.sqrt(x ** 2 + y ** 2);

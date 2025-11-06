@@ -29,6 +29,7 @@ const p3: Person5 = new Employee5();
 
 //in structural type system, empty class is a supertype of anything else
 //anything can substitute it
+
 //don't ever declare an empty class
 class Empty {}
 

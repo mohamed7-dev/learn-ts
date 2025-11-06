@@ -15,7 +15,7 @@ const obj4 = {
 // Prints "obj", not "MyClass"
 //in js this in functions gets its reference from the context it's called in.
 //in this case it is called inside the object, not the class instance.
-console.log(obj.getName());
+console.log(obj4.getName());
 
 /*Solution 1
 # use arrow functions instead of methods if we know that the method will be called in a way that loses its this context.
@@ -45,12 +45,12 @@ console.log(g2());
 //this parameter in ts has a special meaning, it will be erased after compilation.
 
 // TypeScript input with 'this' parameter
-function fn(this: SomeType, x: number) {
+function fnTs(this: SomeType, x: number) {
   /* ... */
 }
 
 //in js
-function fn(x) {
+function fnJs(x) {
   /* ... */
 }
 
@@ -115,7 +115,7 @@ class Box9 {
 
 //if a sub-class created from Box9
 class DerivedBox extends Box9 {
-  otherContent: string = "?";
+  content: string = "?";
 }
 
 const base = new Box9();
@@ -127,7 +127,7 @@ derived.sameAs(base);
 <This is >type guard
 ###################*/
 
-//we can use <this is Type> combined with a narrow down method such as if/else to narrow down the type if the instance object.
+//we can use <this is Type> combined with a narrow down method such as if/else to narrow down the type of the instance object.
 
 class FileSystemObject {
   isFile(): this is FileRep {
@@ -139,11 +139,17 @@ class FileSystemObject {
   isNetworked(): this is Networked & this {
     return this.networked;
   }
-  constructor(public path: string, private networked: boolean) {}
+  constructor(
+    public path: string,
+    private networked: boolean,
+  ) {}
 }
 
 class FileRep extends FileSystemObject {
-  constructor(path: string, public content: string) {
+  constructor(
+    path: string,
+    public content: string,
+  ) {
     super(path, false);
   }
 }
@@ -164,8 +170,11 @@ if (fso.isFile()) {
   fso.host; //type: Networked & FileSystemObject
 }
 
+// Not understanding this part
+
 /*lazy validate a field
-common use case for a this-based type guard is to allow for lazy validation of a particular field. For example, this case removes an undefined from the value held inside box when hasValue has been verified to be true.
+common use case for a this-based type guard is to allow for lazy validation of a particular field.
+For example, this case removes an undefined from the value held inside box when hasValue has been verified to be true.
 */
 
 class Box10<T> {

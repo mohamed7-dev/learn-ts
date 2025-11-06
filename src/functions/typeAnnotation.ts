@@ -13,11 +13,11 @@ Function Type Expression
 
 type FuncEx = (a: string) => void;
 function greeter(fn: (a: string) => void) {
-    fn("Hello, World");
+  fn("Hello, World");
 }
 
 function printToConsole(s: string) {
-    console.log(s);
+  console.log(s);
 }
 
 greeter(printToConsole);
@@ -34,21 +34,20 @@ Function call signatures
 */
 
 type DescribableFunction = {
-    description: string;
-    (someArg: number): boolean;
+  description: string;
+  (someArg: number): boolean;
 };
 
-function doSomething(fn: DescribableFunction) {
-    console.log(fn.description + " returned " + fn(6));
+function doSomething2(fn: DescribableFunction) {
+  console.log(fn.description + " returned " + fn(6));
 }
 
 function myFunc(someArg: number) {
-    return someArg > 3;
+  return someArg > 3;
 }
 myFunc.description = "default description";
 
-doSomething(myFunc);
-
+doSomething2(myFunc);
 
 /*##########
 Function Construct Signatures
@@ -61,16 +60,19 @@ Function Construct Signatures
 
 //SomeObject is the object returned from the ctor function call.
 type SomeConstructor = {
-    new(s: string): SomeObject;
+  new (s: string): {
+    name: string;
+    id: number | string;
+  };
 };
 
 function fn(ctor: SomeConstructor) {
-    return new ctor("hello");
+  return new ctor("hello");
 }
 
 //Date object in js can be called using new or without so call and construct signatures can be used to express that.
 
 type DateType = {
-    (n: number): string;
-    new(s: string): Date;
-}
+  (n: number): string;
+  new (s: string): Date;
+};

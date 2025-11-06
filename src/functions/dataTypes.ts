@@ -7,13 +7,13 @@ Void
 #######*/
 
 /*
-# void is explicitly returned when the function does not return anything. 
+# void is explicitly returned when the function does not return anything.
 # void is not undefined in the context of ts.
 */
 
 // the inferred type is void
 function noop() {
-    return;
+  return;
 }
 
 /*######
@@ -27,7 +27,8 @@ object
 */
 
 /*
-# functions are of type object in js, they have Object.ProtoType in their prototype chain and they have props so in ts functions are of type object, too.
+# functions are of type object in js, they have Object.ProtoType in their prototype chain and they have props
+# so in ts functions are of type object, too.
 */
 
 /*######
@@ -39,24 +40,19 @@ unknown
 # similar to any type, but it can not permit any operation on the unknown value.
 */
 
-function f1(a: any) {
-    a.b(); // OK
+function f3(a: any) {
+  a.b(); // OK
 }
 
-function f2(a: unknown) {
-    //   'a' is of type 'unknown'.
-    a.b();
+function f4(a: unknown) {
+  //   'a' is of type 'unknown'.
+  a.b();
 }
 
 // unknown can be used to describe a return value of unknown type.
-
 function safeParse(s: string): unknown {
-    return JSON.parse(s);
+  return JSON.parse(s);
 }
-
-// Need to be careful with 'obj'!
-const obj2 = safeParse(someRandomString);
-
 
 /*######
 never
@@ -68,17 +64,18 @@ never
 */
 
 function fail(msg: string): never {
-    throw new Error(msg);
+  throw new Error(msg);
 }
+fail("fail");
 
 function fn(x: string | number) {
-    if (typeof x === "string") {
-        // do something
-    } else if (typeof x === "number") {
-        // do something else
-    } else {
-        x; // has type 'never'!
-    }
+  if (typeof x === "string") {
+    // do something
+  } else if (typeof x === "number") {
+    // do something else
+  } else {
+    x; // has type 'never'!
+  }
 }
 
 /*######

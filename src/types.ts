@@ -1,13 +1,13 @@
 /* Primitive Types
 # ts uses the same primitives used in js typeof operator.
 */
-const myName = "mohamed";
-const myAge = 23;
-const isSmart = false;
+const myName: string = "mohamed";
+const myAge: number = 23;
+const isSmart: boolean = false;
 
 /*Any
 # ts has a special data type called Any, this type considered as an escape hatch.
-# using Any will will stop type checking and defaults to the js behavior.
+# using Any will stop type checking and defaults to the js behavior.
 # it is not recommended to use this type unless we need it badly.
 # enable noImplicitAny to let ts throw an error when ever we use the any type.
 */
@@ -26,10 +26,10 @@ let myFavColor: string = "blue";
 # type annotating the parameters will make ts check for data types of arguments.
 # if we did not type annotate the params, they will be of any type by default and ts will only check the count of the arguments.
 */
-function sum(num1: number, num2: number) {
+function sumNums(num1: number, num2: number) {
   return num1 + num2;
 }
-sum(1, 2);
+sumNums(1, 2);
 
 /*Functions -> return type annotation
 # ts infers the return type by default so we do not need to explicitly specify it unless for documentation purpose or persona preference.
@@ -99,7 +99,7 @@ function printId(id: number | string | number[]) {
 
 printId("202");
 printId(202);
-//printId({ x: "200" }); //Error
+printId({ x: "200" }); //Error
 
 /*Type Alias
 # type alias can be used to define types of props of an object.
@@ -130,7 +130,7 @@ interface INameObj {
 const myImage = document.getElementById("myImg") as HTMLImageElement;
 const myImage1 = <HTMLImageElement>document.getElementById("myImg");
 
-const x = "hello" as number; //Error -> impossible coercion
+const x2 = "hello" as number; //Error -> impossible coercion
 const y = "hello" as any as number; //escape
 
 /*Literal Types
@@ -138,7 +138,8 @@ const y = "hello" as any as number; //escape
 # literal types can be combined with other types.
 # literal types are not useful unless we combine them with union types.
 */
-let z: "hello" = "hello";
+type hello = "hello";
+let z: hello = "hello";
 // OK
 z = "hello";
 // ...

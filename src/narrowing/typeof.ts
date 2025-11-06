@@ -9,6 +9,7 @@ narrowing -> typeof operator
 
 function printAll(strs: string | string[] | null) {
   if (typeof strs === "object") {
+    if (!strs) return;
     for (const s of strs) {
       //strs could be null
       console.log(s);

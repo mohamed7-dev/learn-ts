@@ -28,15 +28,15 @@ function printAllNoError(strs: string | string[] | null) {
 
 /*
   # to coerce data to boolean we have two methods:
-  @@Boolean() -> this narrows the data type to a generic boolean.
-  @@!! -> this has the advantage of narrowing the data type to a boolean literal.
+  @@ Boolean() -> this narrows the data type to a generic boolean.
+  @@ !! -> this has the advantage of narrowing the data type to a boolean literal.
   */
 
 Boolean("hello"); //type: boolean,  value: true
 !!"hello"; //type: true, value: true
 
 /*
-  # truthiness checking on primitives can often be error prone. looking at the printAllBad function below will reveal some issues, first we are not handling the empty string state and ts does not have does not error at all because value is not handled in this case. linter could help in this situation.
+  # truthiness checking on primitives can often be error prone. looking at the printAllBad function below will reveal some issues, first we are not handling the empty string state and ts does not have error at all because value is not handled in this case. linter could help in this situation.
   */
 
 function printAllBad(strs: string | string[] | null) {

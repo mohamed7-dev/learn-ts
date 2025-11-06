@@ -17,12 +17,12 @@ Partial<Type>
 ###########*/
 
 //it is used to construct a new type with all props set to optional.
-interface Todo {
+interface ITodo {
   title: string;
   description: string;
 }
 
-function updateTodo(todo: Todo, fieldsToUpdate: Partial<Todo>) {
+function updateTodo(todo: ITodo, fieldsToUpdate: Partial<ITodo>) {
   return { ...todo, ...fieldsToUpdate };
 }
 

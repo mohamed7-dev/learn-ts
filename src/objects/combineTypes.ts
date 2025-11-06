@@ -78,5 +78,6 @@ type Person2 = {
 type Staff2 = Person2 & {
   name: number;
 };
-// In the example below, the name property for the extended type Staff becomes never, since it can’t be both string and number at the same time:
+// In the example below, the name property for the extended type Staff becomes never,
+// since it can’t be both string and number at the same time:
 const Harry: Staff2 = { name: "Harry" };

@@ -40,12 +40,12 @@ type OnFunc = {
 type PropEventSource<T> = {
   on(
     eventName: `${string & keyof T}Changed`,
-    callback: (neValue: any) => void
+    callback: (newValue: any) => void,
   ): void;
 };
 
 declare function makeWatchedObject<Type>(
-  obj: Type
+  obj: Type,
 ): Type & PropEventSource<Type>;
 
 const person = makeWatchedObject({
@@ -67,12 +67,12 @@ Inference with Template Literals
 type PropEventSource1<Type> = {
   on<Key extends string & keyof Type>(
     eventName: `${Key}Changed`,
-    callback: (newValue: Type[Key]) => void
+    callback: (newValue: Type[Key]) => void,
   ): void;
 };
 
 declare function makeWatchedObject1<Type>(
-  obj: Type
+  obj: Type,
 ): Type & PropEventSource1<Type>;
 
 const person1 = makeWatchedObject1({
@@ -98,5 +98,3 @@ person1.on("ageChanged", (newAge) => {
 4- once ts figures that out, on() method can fetch the type of firstName on the original object.
 5- then it annotate the type with string.
 */
-
-

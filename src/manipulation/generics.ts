@@ -26,7 +26,8 @@ Working with generics
 ###########*/
 
 /*
-# when using generics, the compiler enforce that we handle the generic type inside the function correctly, so we need to understand that the generic param could be of any type and all types. 
+# when using generics, the compiler enforce that we handle the generic type inside the function correctly,
+# so we need to understand that the generic param could be of any type and all types.
 */
 
 function loggingIdentity<Type>(arg: Type): Type {
@@ -72,7 +73,8 @@ let myIdentity3: ILoggingIdentityFunc2<number> = loggingIdentity1;
 Generic Constraint
 #############*/
 
-//by default, generic params expects all any type and all types, sometimes we need to instruct the type param to only accepts a subset of types which satisfy the constraint.
+//by default, generic params expects any type and all types, sometimes we need to instruct
+// the type param to only accepts a subset of types which satisfy the constraint.
 
 interface Lengthwise {
   length: number;
@@ -105,7 +107,7 @@ Generic Parameter Default
 
 function create<T extends HTMLElement = HTMLDivElement, U = T[]>(
   element?: T,
-  children?: U
+  children?: U,
 ) {
   return { element, children };
 }
